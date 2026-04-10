@@ -35,12 +35,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderQuestion() {
-        if (currentQuestionIndex >= quizQuestions.length) {
+        if (currentQuestionIndex >= window.quizQuestions.length) {
             finishQuiz();
             return;
         }
 
-        const q = quizQuestions[currentQuestionIndex];
+        const q = window.quizQuestions[currentQuestionIndex];
         questionNumberEl.textContent = `第 ${currentQuestionIndex + 1} 题`;
         questionTextEl.textContent = q.text;
 
@@ -123,8 +123,23 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // --- Events ---
+    // Helper to pick exactly limit number of questions randomly
+    function shuffleAndSlice(arr, limit) {
+        let shuffled = [...arr].sort(() => 0.5 - Math.random());
+        return shuffled.slice(0, limit);
+    }
+
     startBtn.addEventListener('click', () => {
+        // Run Stratified Random Sampling: S1(3), S2(2), Ac1(2), Ac2(3) -> 10 total
+        window.quizQuestions = [
+            ...shuffleAndSlice(questionPool.S1, 3),
+            ...shuffleAndSlice(questionPool.S2, 2),
+            ...shuffleAndSlice(questionPool.Ac1, 2),
+            ...shuffleAndSlice(questionPool.Ac2, 3)
+        ];
+        // Shuffle the whole 10 questions so the order is random
+        window.quizQuestions.sort(() => 0.5 - Math.random());
+
         currentQuestionIndex = 0;
         scores = { S1: 0, S2: 0, Ac1: 0, Ac2: 0 };
         switchScreen(quizScreen);
