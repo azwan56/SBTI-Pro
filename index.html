@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SBTI-Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <div class="card start-card">
+                <h1 class="title">MBTI已经过时，<br>SBTI-Pro来了。</h1>
+                <button id="start-btn" class="primary-btn">开始测试</button>
+                <div class="footer-info">
+                    <p>创作者：<a href="#">vanpower.live</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <h2>SBTI-Pro</h2>
+            </div>
+            <div class="card quiz-card">
+                <div class="quiz-meta">
+                    <span id="question-number" class="badge">第 1 题</span>
+                    <span class="badge dim">维度已隐藏</span>
+                </div>
+                <h3 id="question-text" class="question-text">加载中...</h3>
+                <div id="options-container" class="options-container">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Screen -->
+        <section id="loading-screen" class="screen">
+            <div class="card loading-card">
+                <div class="spinner"></div>
+                <p>正在生成人格报告...</p>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+            <div class="card result-card main-result">
+                <h4>你的人格类型是：</h4>
+                <h1 id="result-title">类型名称</h1>
+                <h2 id="result-subtitle" class="green-text">SUBTITLE</h2>
+                
+                <div class="avatar-container">
+                    <img id="result-avatar" src="" alt="Avatar">
+                </div>
+                <p class="match-rate">匹配度 80% · 精准命中 10/15 维</p>
+            </div>
+
+            <div class="card result-card desc-card">
+                <h4>该人格的简单解读</h4>
+                <p id="result-desc"></p>
+            </div>
+
+            <div class="card result-card dims-card">
+                <h4>核心维度评分</h4>
+                <div id="dimensions-container" class="dimensions-container">
+                    <!-- Dimensions injected via JS -->
+                </div>
+            </div>
+            
+            <button id="restart-btn" class="primary-btn outline" style="margin: 20px 0; width: 100%;">重新测试</button>
+        </section>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
