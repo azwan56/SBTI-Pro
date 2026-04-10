@@ -47,33 +47,37 @@
 
         <!-- Result Screen -->
         <section id="result-screen" class="screen">
-            <div class="card result-card main-result">
-                <h4>你的人格类型是：</h4>
-                <h1 id="result-title">类型名称</h1>
-                <h2 id="result-subtitle" class="green-text">SUBTITLE</h2>
-                
-                <div class="avatar-container">
-                    <img id="result-avatar" src="" alt="Avatar">
+            <div id="capture-area" style="padding-bottom: 10px;">
+                <div class="card result-card main-result">
+                    <h4>你的人格类型是：</h4>
+                    <h1 id="result-title">类型名称</h1>
+                    <h2 id="result-subtitle" class="green-text">SUBTITLE</h2>
+                    
+                    <div class="avatar-container">
+                        <img id="result-avatar" src="" alt="Avatar">
+                    </div>
+                    <p class="match-rate">匹配度 80% · 精准命中 10/15 维</p>
                 </div>
-                <p class="match-rate">匹配度 80% · 精准命中 10/15 维</p>
-            </div>
 
-            <div class="card result-card desc-card">
-                <h4>该人格的简单解读</h4>
-                <p id="result-desc"></p>
-            </div>
+                <div class="card result-card desc-card">
+                    <h4>该人格的简单解读</h4>
+                    <p id="result-desc"></p>
+                </div>
 
-            <div class="card result-card dims-card">
-                <h4>核心维度评分</h4>
-                <div id="dimensions-container" class="dimensions-container">
-                    <!-- Dimensions injected via JS -->
+                <div class="card result-card dims-card">
+                    <h4>核心维度评分</h4>
+                    <div id="dimensions-container" class="dimensions-container">
+                        <!-- Dimensions injected via JS -->
+                    </div>
                 </div>
             </div>
             
-            <button id="restart-btn" class="primary-btn outline" style="margin: 20px 0; width: 100%;">重新测试</button>
+            <button id="save-btn" class="primary-btn" style="margin-top: 20px; width: 100%;">保存结果长图</button>
+            <button id="restart-btn" class="primary-btn outline" style="margin-top: 12px; margin-bottom: 20px; width: 100%;">重新测试</button>
         </section>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>
 </body>

@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const startBtn = document.getElementById("start-btn");
     const restartBtn = document.getElementById("restart-btn");
+    const saveBtn = document.getElementById("save-btn");
 
     const questionNumberEl = document.getElementById("question-number");
     const questionTextEl = document.getElementById("question-text");
@@ -132,6 +133,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
     restartBtn.addEventListener('click', () => {
         switchScreen(startScreen);
+    });
+
+    saveBtn.addEventListener('click', () => {
+        const originalText = saveBtn.innerText;
+        saveBtn.innerText = '正在生成截图...';
+        saveBtn.disabled = true;
+        
+        if (typeof html2canvas === 'undefined') {
+            alert('截图引擎加载失败，请检查网络');
+            saveBtn.innerText = originalText;
+            saveBtn.disabled = false;
+            return;
+        }
+
+        html2canvas(document.getElementById('capture-area'), {
+            scale: 2, 
+            useCORS: true, 
+            backgroundColor: '#f5f7fa'
+        }).then(canvas => {
+            const imgUrl = canvas.toDataURL('image/png');
+            const a = document.createElement('a');
+            a.href = imgUrl;
+            a.download = `SBTI_Pro_${resultTitle.textContent}.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            
+            saveBtn.innerText = originalText;
+            saveBtn.disabled = false;
+        }).catch(err => {
+            console.error(err);
+            alert('抱歉，截图保存失败');
+            saveBtn.innerText = originalText;
+            saveBtn.disabled = false;
+        });
     });
 
     // --- Init ---
